@@ -83,19 +83,32 @@
   :after '(evil-window-split evil-window-vsplit)
   (consult-buffer))
 
-;; ;; Enable soft word wrapping
-;; ;; Not working in tty mode....
-;; (global-visual-line-mode t)
-
 ;; Enable visible characters for spaces and tabs
 ;; source: https://tech.tonyballantyne.com/2023/01/23/whitespace-mode/
 (use-package! whitespace
   :config
   (setq
-    whitespace-style '(face tabs tab-mark spaces space-mark trailing newline newline-mark)
-    whitespace-display-mappings '(
-      (space-mark   ?\     [?\u00B7]     [?.])
-      (space-mark   ?\xA0  [?\u00A4]     [?_])
-      (newline-mark ?\n    [182 ?\n])
-      (tab-mark     ?\t    [?\u00BB ?\t] [?\\ ?\t])))
+   whitespace-style '(face tabs tab-mark spaces space-mark trailing newline newline-mark)
+   whitespace-display-mappings '(
+                                 (space-mark   ?\     [?\u00B7]     [?.])
+                                 (space-mark   ?\xA0  [?\u00A4]     [?_])
+                                 (newline-mark ?\n    [182 ?\n])
+                                 (tab-mark     ?\t    [?\u00BB ?\t] [?\\ ?\t])))
   (global-whitespace-mode +1))
+
+(after! treemacs
+  (treemacs-git-mode 'deferred))
+
+(setq projectile-project-search-path '("~/code/"))
+
+(use-package! drag-stuff
+  :config
+  (map! "M-k" #'drag-stuff-up
+        "M-j" #'drag-stuff-down
+        "M-l" #'drag-stuff-left
+        "M-h" #'drag-stuff-right))
+
+(setq centaur-tabs-set-bar 'under)
+;; Note: If you're not using Spacmeacs, in order for the underline to display
+;; correctly you must add the following line:
+(setq x-underline-at-descent-line t)
